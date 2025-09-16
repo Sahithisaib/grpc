@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  user-svc:
+    build: .
+    depends_on:
+      - mongo
+    environment:
+      - MONGO_URI=mongodb://mongo:27017
+      - MONGO_DB=usersdb
+      - MONGO_USER_COLL=users
+      - GRPC_PORT=50051
+    ports:
+      - "50051:50051"
+
+volumes:
+  mongo_data:
